@@ -25,7 +25,7 @@ sudo apt-get install libncurses5-dev libncurses-dev libssl-dev device-tree-compi
 ### 获取GCC
 
 ```shell
-git clone --depth=1 https://kkgithub.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9 aarch64-linux-android-4.9
+git clone --depth=1 https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9 aarch64-linux-android-4.9
 ```
 
 :::tip
