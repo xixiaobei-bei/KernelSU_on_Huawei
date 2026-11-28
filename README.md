@@ -4,7 +4,7 @@
 
 - 适用于华为的KernelSU内核！
 
-- 现支持KernelSU、RKSU、KernelSU-Next、SukiSU-Ultra和BakaSU
+- 现支持KernelSU、RKSU、KernelSU-Next、SukiSU-Nova和BakaSU
 
 - 感谢各位贡献作者，我只是站在了巨人的肩膀上
 
@@ -75,7 +75,7 @@ fastboot flash kernel <内核文件>
 |KernelSU|v0.9.2|[GithubRelease](https://github.com/tiann/KernelSU/releases/download/v0.9.2/KernelSU_v0.9.2_11682-release.apk)|
 |RKSU|v3.0.0-30-legacy|[GithubReleases](https://github.com/rsuntk/KernelSU/releases/download/v3.0.0-30-legacy/KernelSU_v3.0.0-30-legacy_32334-release.apk)
 |KernelSU-Next|最新版|[GithubReleases](https://github.com/KernelSU-Next/KernelSU-Next/releases)|
-|SukiSU-Ultra|最新版|[GithubReleases](https://github.com/SukiSU-Ultra/SukiSU-Ultra/releases)|
+|SukiSU-Nova|最新版|[GithubReleases](https://github.com/SukiSU-Nova/SukiSU-Nova/releases)|
 |BakaSU|最新版|[GithubActions](https://github.com/Baka-SU/BakaSU/actions/workflows/build-manager.yml)
 
 > [!NOTE]
@@ -86,8 +86,8 @@ fastboot flash kernel <内核文件>
 # 支持设备
 |机型名称|机型代码|支持系统|支持情况|更多链接|
 |:---:|:---:|:---:|:---:|:---:|
-|Mate9 系列|MHA|HarmonyOS2.0、EMUI9.0|KernelSU、RKSU、KernelSU-Next、KernelSU-Next+DroidSpace(HarmonyOS2.0)、SukiSU-Ultra、BakaSU|无|
-|Mate10 系列|ALP|EMUI9.1、EMUI9.0|RKSU、SukiSU-Ultra(EMUI9.1)|无|
+|Mate9 系列|MHA|HarmonyOS2.0、EMUI9.0|KernelSU、RKSU、KernelSU-Next、KernelSU-Next+DroidSpace(HarmonyOS2.0)、SukiSU-Nova、BakaSU|无|
+|Mate10 系列|ALP|EMUI9.1、EMUI9.0|RKSU、SukiSU-Nova(EMUI9.1)|无|
 |Mate10 Pro 系列|BLA|EMUI9.1|KernelSU|[android_kernel_huawei_blanc](https://github.com/Coconutat/android_kernel_huawei_blanc)|
 |Mate20 Pro 系列|LYA|EMUI9.0|RKSU|无|
 |MateRS 保时捷设计|NEO|EMUI9.0|RKSU|无|
@@ -105,7 +105,7 @@ fastboot flash kernel <内核文件>
 |Nova 2s 系列|HWI|HarmonyOS2.0|RKSU|无|
 |Nova 3 系列|PAR|HarmonyOS2.0|RKSU|无|
 |Nova 3i 系列|INE|EMUI9.1|RKSU|无|
-|Nova4 系列|VCE|EMUI9.0、HarmonyOS3.0|KernelSU、SukiSU-Ultra、RKSU|无|
+|Nova4 系列|VCE|EMUI9.0、HarmonyOS3.0|KernelSU、SukiSU-Nova、RKSU|无|
 |Nova4e 系列|MAR|EMUI10.0|RKSU|无|
 |Nova 5i 系列|GLK|EMUI9.1|RKSU|无|
 |Nova 5 系列|SEA-AL00、SEA-TL00|EMUI9.1|RKSU|无|
@@ -185,15 +185,15 @@ KernelSU模块有关：
 
 - [KernelSU-Next](https://github.com/KernelSU-Next/) / [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next)——KernelSU-Next作者
 
-- [SukiSU-Ultra](https://github.com/SukiSU-Ultra) / [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)——SukiSU-Ultra作者
+- [SukiSU-Nova](https://github.com/SukiSU-Nova) / [SukiSU-Nova](https://github.com/SukiSU-Nova/SukiSU-Nova)——SukiSU-Nova作者
 
-- [Baka-SU](https://github.com/Baka-SU) / [BakaSU](https://github.com/Baka-SU/BakaSU)——添加SukiSU-Ultra在5系内核以下的支持
+- [Baka-SU](https://github.com/Baka-SU) / [BakaSU](https://github.com/Baka-SU/BakaSU)——添加SukiSU-Nova在5系内核以下的支持
 
 - [Coconutat](https://github.com/Coconutat)——参与部分项目维护工作
 
 - [dabao1955](https://github.com/dabao1955) / [KernelSU_General_porting_guide](https://github.com/dabao1955/KernelSU_General_porting_guide)——编译KernelSU内核的基础教程
 
-- [xfy2412](https://github.com/xfy2412)——提供华为Nova4的KernelSU和SukiSU-Ultra支持
+- [xfy2412](https://github.com/xfy2412)——提供华为Nova4的KernelSU和SukiSU-Nova支持
 
 - [xqlpx](https://github.com/xqlpx)——提供华为Nova3i的RKSU支持
 

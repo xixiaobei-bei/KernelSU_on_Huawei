@@ -2,7 +2,7 @@
 
 - KernelSU kernels for Huawei devices!
 
-- Currently supports KernelSU,RKSU,KernelSU-Next,SukiSU-Ultra and BakaSU.
+- Currently supports KernelSU,RKSU,KernelSU-Next,SukiSU-Nova and BakaSU.
 
 - Thanks to all contributors — I'm standing on the shoulders of giants.
 
@@ -70,7 +70,7 @@ After the device reboots, install the corresponding manager to obtain Root acces
 |KernelSU|v0.9.2|[GithubRelease](https://github.com/tiann/KernelSU/releases/download/v0.9.2/KernelSU_v0.9.2_11682-release.apk)|
 |RKSU|v3.0.0-30-legacy|[GithubReleases](https://github.com/rsuntk/KernelSU/releases/download/v3.0.0-30-legacy/KernelSU_v3.0.0-30-legacy_32334-release.apk)
 |KernelSU-Next|Lastest|[GithubReleases](https://github.com/KernelSU-Next/KernelSU-Next/releases)|
-|SukiSU-Ultra|Lastest|[GithubReleases](https://github.com/SukiSU-Ultra/SukiSU-Ultra/releases/)|
+|SukiSU-Nova|Lastest|[GithubReleases](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/)|
 |BakaSU|Lastest|[GithubActions](https://github.com/Baka-SU/BakaSU/actions/workflows/build-manager.yml)
 
 > [!NOTE]
@@ -82,8 +82,8 @@ After the device reboots, install the corresponding manager to obtain Root acces
 
 |Model Name|Model Code|Supported Systems|Support Status|More Links|
 |:---:|:---:|:---:|:---:|:---:|
-|Mate9 Series|MHA|HarmonyOS 2.0, EMUI 9.0|KernelSU, RKSU, KernelSU-Next, KernelSU-Next+DroidSpace(HarmonyOS2.0), SukiSU-Ultra, BakaSU|None|
-|Mate10 Series|ALP|EMUI 9.1, EMUI 9.0|RKSU,SukiSU-Ultra(EMUI9.1)|None|
+|Mate9 Series|MHA|HarmonyOS 2.0, EMUI 9.0|KernelSU, RKSU, KernelSU-Next, KernelSU-Next+DroidSpace(HarmonyOS2.0), SukiSU-Nova, BakaSU|None|
+|Mate10 Series|ALP|EMUI 9.1, EMUI 9.0|RKSU,SukiSU-Nova(EMUI9.1)|None|
 |Mate10 Pro Series|BLA|EMUI 9.1|KernelSU|[android_kernel_huawei_blanc](https://github.com/Coconutat/android_kernel_huawei_blanc)|
 |Mate20 Pro Series|LYA|EMUI 9.0|RKSU|None|
 |Mate RS PORSCHE DESIGN|NEO|EMUI 9.0|RKSU|None|
@@ -101,7 +101,7 @@ After the device reboots, install the corresponding manager to obtain Root acces
 |Nova 2s Series|HWI|HarmonyOS 2.0|RKSU|None|
 |Nova 3 Series|PAR|HarmonyOS 2.0|RKSU|None|
 |Nova 3i Series|INE|EMUI 9.1|RKSU|None|
-|Nova 4 Series|VCE|EMUI 9.0, HarmonyOS 3.0|KernelSU, SukiSU-Ultra, RKSU|None|
+|Nova 4 Series|VCE|EMUI 9.0, HarmonyOS 3.0|KernelSU, SukiSU-Nova, RKSU|None|
 |Nova 4e Series|MAR|EMUI 10.0|RKSU|None|
 |Nova 5i Series|GLK|EMUI 9.1|RKSU|None|
 |Nova 5 Series|SEA-AL00, SEA-TL00|EMUI 9.1|RKSU|None|
@@ -183,15 +183,15 @@ KernelSU modules:
 
 - [KernelSU-Next](https://github.com/KernelSU-Next/) / [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) — KernelSU-Next authors
 
-- [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra) — SukiSU-Ultra author
+- [SukiSU-Nova](https://github.com/SukiSU-Nova/SukiSU-Nova) — SukiSU-Nova author
 
-- [BakaSU](https://github.com/Baka-SU/BakaSU) — added support for SukiSU-Ultra on kernels below the 5.x version
+- [BakaSU](https://github.com/Baka-SU/BakaSU) — added support for SukiSU-Nova on kernels below the 5.x version
 
 - [Coconutat](https://github.com/Coconutat)—Participate in partial project maintenance work
 
 - [dabao1955](https://github.com/dabao1955) / [KernelSU_General_porting_guide](https://github.com/dabao1955/KernelSU_General_porting_guide) — basic guide for building KernelSU kernels
 
-- [xfy2412](https://github.com/xfy2412)——Added KernelSU and SukiSU-Ultra support for Huawei Nova4
+- [xfy2412](https://github.com/xfy2412)——Added KernelSU and SukiSU-Nova support for Huawei Nova4
 
 - [xqlpx](https://github.com/xqlpx)——Added RKSU support for Huawei Nova Y 10Plus
 

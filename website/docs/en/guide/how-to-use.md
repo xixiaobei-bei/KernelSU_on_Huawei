@@ -10,8 +10,8 @@ First, you should read the list of supported devices:
 
 |Model Name|Model Code|Supported Systems|Support Status|Requirements|
 |:---:|:---:|:---:|:---:|:---:|
-|Mate9 Series|MHA|HarmonyOS 2.0, EMUI 9.0|KernelSU, RKSU, KernelSU-Next+DroidSpace(HarmonyOS2.0), SukiSU-Ultra, BakaSU|None|
-|Mate10 Series|ALP|EMUI 9.1, EMUI 9.0|RKSU,SukiSU-Ultra(EMUI9.1,SukiSU-Ultra(EMUI9.1)|None|
+|Mate9 Series|MHA|HarmonyOS 2.0, EMUI 9.0|KernelSU, RKSU, KernelSU-Next+DroidSpace(HarmonyOS2.0), SukiSU-Nova, BakaSU|None|
+|Mate10 Series|ALP|EMUI 9.1, EMUI 9.0|RKSU,SukiSU-Nova(EMUI9.1,SukiSU-Nova(EMUI9.1)|None|
 |Mate10 Pro Series|BLA|EMUI 9.1|KernelSU|None|
 |Mate20 Pro Series|LYA|EMUI 9.0|RKSU|None|
 |Mate RS PORSCHE DESIGN|NEO|EMUI 9.0|RKSU|None|
@@ -29,7 +29,7 @@ First, you should read the list of supported devices:
 |Nova 2s Series|HWI|HarmonyOS 2.0|RKSU|None|
 |Nova 3 Series|PAR|HarmonyOS 2.0|RKSU|None|
 |Nova 3i Series|INE|EMUI 9.1|RKSU|None|
-|Nova 4 Series|VCE|EMUI 9.0, HarmonyOS 3.0|KernelSU, SukiSU-Ultra, RKSU|None|
+|Nova 4 Series|VCE|EMUI 9.0, HarmonyOS 3.0|KernelSU, SukiSU-Nova, RKSU|None|
 |Nova 4e Series|MAR|EMUI 10.0|RKSU|None|
 |Nova 5i Series|GLK|EMUI 9.1|RKSU|None|
 |Nova 5 Series|SEA-AL00, SEA-TL00|EMUI 9.1|RKSU|None|
@@ -103,7 +103,7 @@ After restarting the device, install the corresponding manager to obtain root pr
 |KernelSU|v0.9.2|[GithubRelease](https://github.com/tiann/KernelSU/releases/download/v0.9.2/KernelSU_v0.9.2_11682-release.apk)|
 |RKSU|v3.0.0-30-legacy|[GithubReleases](https://github.com/rsuntk/KernelSU/releases/download/v3.0.0-30-legacy/KernelSU_v3.0.0-30-legacy_32334-release.apk)
 |KernelSU-Next|Latest Version| [GithubReleases](https://github.com/KernelSU-Next/KernelSU-Next/releases)|
-|SukiSU-Ultra|4.1.2|[GithubReleases](https://github.com/SukiSU-Ultra/SukiSU-Ultra/releases/download/v4.1.2/SukiSU_v4.1.2_40545-release.apk)|
+|SukiSU-Nova|4.1.2|[GithubReleases](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v4.1.2/SukiSU_v4.1.2_40545-release.apk)|
 |BakaSU|Latest Version|[GithubActions](https://github.com/Baka-SU/BakaSU/actions/workflows/build-manager.yml)
 
 :::tip

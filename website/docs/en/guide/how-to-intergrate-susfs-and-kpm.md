@@ -161,7 +161,7 @@ diff -uNr a/security/selinux/hooks.c b/security/selinux/hooks.c
 Currently:
 SuSFS v2.0.0 supports kernel v4.14.xxx (EMUI 10+) and v4.9.xxx (EMUI 9+).
 SuSFS v2.2.0 only supports kernel v4.9.xxx (EMUI 9+).  
-Compatible with BakaSU and SukiSU-Ultra (other KernelSU branches should also support it theoretically, please test on your own).
+Compatible with BakaSU and SukiSU-Nova (other KernelSU branches should also support it theoretically, please test on your own).
 
 If you are using the SuSFS v2.0.0 patch for the 4.9 kernel, KPM is already integrated. You do not need to apply the patch again, but you need to add `CONFIG_KPM=y` to the defconfig file and patch the kernel to enable KPM.
 
@@ -169,7 +169,7 @@ If you are using the SuSFS v2.0.0 patch for the 4.9 kernel, KPM is already integ
 
 :::warning
 
-The new version of BakaSU has removed KPM support. If you still need to integrate KPM, please use an older version of BakaSU + SuSFS v2.0.0 patch, or use SukiSU-Ultra.
+The new version of BakaSU has removed KPM support. If you still need to integrate KPM, please use an older version of BakaSU + SuSFS v2.0.0 patch, or use SukiSU-Nova.
 
 :::
 
@@ -181,10 +181,10 @@ To use BakaSU, run the following command in the kernel source directory:
 curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
 ```
 
-To use SukiSU-Ultra, run the following command in the kernel source directory:
+To use SukiSU-Nova, run the following command in the kernel source directory:
 
 ```shell
-curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s builtin
+curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new
 ```
 
 Navigate to the `SuSFS_Patches` folder in this repository, then enter the `v4.9.xxx` folder.  
@@ -278,10 +278,10 @@ cd KernelSU
 git reset --hard a13d71f
 ```
 
-To use SukiSU-Ultra, run the following command in the kernel source directory:
+To use SukiSU-Nova, run the following command in the kernel source directory:
 
 ```shell
-curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s builtin
+curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new
 ```
 
 ### Applying KernelSU Patch
@@ -292,7 +292,7 @@ If you are using SuSFS, you can skip this step.
 
 :::
 
-:::details Patching for SukiSU-Ultra
+:::details Patching for SukiSU-Nova
 
 You can revert `path_umount` via the [KernelSU official website](https://kernelsu.org/guide/how-to-integrate-for-non-gki.html#manually-modify-the-kernel-source) to obtain the module unload capability.
 
@@ -305,7 +305,7 @@ CONFIG_KSU_MANUAL_HOOK=y
 CONFIG_KSU_MANUAL_SU=y
 ```
 
-To enable debug mode for SukiSU-Ultra, you also need to add:
+To enable debug mode for SukiSU-Nova, you also need to add:
 
 ```text
 CONFIG_KSU_DEBUG=y
@@ -631,7 +631,7 @@ If you are using the SuSFS v2.0.0 patch for the 4.9 kernel, KPM is already integ
 
 :::warning
 
-The new version of BakaSU has removed KPM support. If you need to integrate KPM, please use an older version of BakaSU or SukiSU-Ultra.
+The new version of BakaSU has removed KPM support. If you need to integrate KPM, please use an older version of BakaSU or SukiSU-Nova.
 
 :::
 
@@ -657,7 +657,7 @@ Then compile the kernel, but do not package it. Follow the steps below to patch 
 
 Compile the kernel. At this point the kernel does not yet support KPM, so you need to patch the kernel to enable KPM.
 
-Go to the [Releases](https://github.com/SukiSU-Ultra/SukiSU_KernelPatch_patch/releases) page of the SukiSU-Ultra/SukiSU's KernelPatch patch repository, find the latest release, download the `patch_linux` file, and place it in the `kernel_source_dir/out/arch/arm64/boot` directory. Then open a terminal in that directory and enter:
+Go to the [Releases](https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch/releases) page of the SukiSU-Nova/SukiSU's KernelPatch patch repository, find the latest release, download the `patch_linux` file, and place it in the `kernel_source_dir/out/arch/arm64/boot` directory. Then open a terminal in that directory and enter:
 
 ```shell
 chmod +x patch_linux

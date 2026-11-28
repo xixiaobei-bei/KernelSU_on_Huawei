@@ -268,12 +268,12 @@ CONFIG_KSU_DEBUG=y
 
 此外，你还可以通过[KernelSU官网](https://kernelsu.org/guide/how-to-integrate-for-non-gki.html#manually-modify-the-kernel-source)回溯`path_umount`以获得卸载模块功能
 
-## 集成SukiSU-Ultra
+## 集成SukiSU-Nova
 
 ### 1.拉取源码
 
 ```shell
-curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s builtin
+curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new
 ```
 
 ### 2.应用补丁
@@ -561,18 +561,18 @@ diff -ruN a/security/Makefile b/security/Makefile
 
 :::
 
-### 3.启用SukiSU-Ultra
+### 3.启用SukiSU-Nova
 
 在你的设备defconfig配置文件最后加入以下几行：
 
 ```text
-# SukiSU-Ultra
+# SukiSU-Nova
 CONFIG_KSU=y
 CONFIG_KSU_MANUAL_HOOK=y
 CONFIG_KSU_MANUAL_SU=y
 ```
 
-若要开启SukiSU-Ultra的调试模式，还需要加入：
+若要开启SukiSU-Nova的调试模式，还需要加入：
 
 ```text
 CONFIG_KSU_DEBUG=y

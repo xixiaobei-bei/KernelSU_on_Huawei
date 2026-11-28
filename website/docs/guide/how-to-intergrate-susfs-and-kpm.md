@@ -158,14 +158,14 @@ diff -uNr a/security/selinux/hooks.c b/security/selinux/hooks.c
 目前
 SuSFS v2.0.0支持内核v4.14.xxx(EMUI 10+)和v4.9.xxx(EMUI9+)
 SuSFS v2.2.0仅支持内核v4.9.xxx(EMUI9+)。  
-兼容BakaSU和SukiSU-Ultra（其他KernelSU分支理论也支持，请自行测试）
+兼容BakaSU和SukiSU-Nova（其他KernelSU分支理论也支持，请自行测试）
 
 若你使用的4.9内核的SuSFS2.0.0版本补丁，则已经自带集成了KPM，你无需再次打补丁，但是需要在defconfig文件加入`CONFIG_KPM=y`，然后修补内核以启用KPM
 :::
 
 :::warning
 
-BakaSU新版本已移除KPM支持，若你还要集成KPM，请使用BakaSU老版本+SuSFSv2.0.0版本补丁或SukiSU-Ultra
+BakaSU新版本已移除KPM支持，若你还要集成KPM，请使用BakaSU老版本+SuSFSv2.0.0版本补丁或SukiSU-Nova
 
 :::
 
@@ -177,10 +177,10 @@ BakaSU新版本已移除KPM支持，若你还要集成KPM，请使用BakaSU老�
 curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
 ```
 
-若要使用SukiSU-Ultra，在内核源码目录执行：
+若要使用SukiSU-Nova，在内核源码目录执行：
 
 ```shell
-curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s builtin
+curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new
 ```
 
 进入此仓库的`SuSFS_Patches`文件夹，进入`v4.9.xxx`文件夹。  
@@ -274,10 +274,10 @@ cd KernelSU
 git reset --hard a13d71f
 ```
 
-若要使用SukiSU-Ultra，在内核源码目录执行：
+若要使用SukiSU-Nova，在内核源码目录执行：
 
 ```shell
-curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s builtin
+curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new
 ```
 
 ### 打KernelSU补丁
@@ -288,7 +288,7 @@ curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kern
 
 :::
 
-:::details 为SukiSU-Ultra打补丁
+:::details 为SukiSU-Nova打补丁
 
 你可以通过[KernelSU官网](https://kernelsu.org/guide/how-to-integrate-for-non-gki.html#manually-modify-the-kernel-source)回溯`path_umount`以获得卸载模块功能
 
@@ -301,7 +301,7 @@ CONFIG_KSU_MANUAL_HOOK=y
 CONFIG_KSU_MANUAL_SU=y
 ```
 
-若要开启SukiSU-Ultra的调试模式，还需要加入：
+若要开启SukiSU-Nova的调试模式，还需要加入：
 
 ```text
 CONFIG_KSU_DEBUG=y
@@ -627,7 +627,7 @@ KPM目前只能和v4.9.xxx(EMUI9+)兼容，因为后续给内核打补丁的操�
 
 :::warning
 
-BakaSU新版本已移除KPM支持，若你需要集成KPM，请使用BakaSU老版本或SukiSU-Ultra
+BakaSU新版本已移除KPM支持，若你需要集成KPM，请使用BakaSU老版本或SukiSU-Nova
 
 :::
 
@@ -653,7 +653,7 @@ CONFIG_KPM=y
 
 编译出内核，此时的内核还不支持KPM，还需要修补内核才能启用KPM
 
-进入SukiSU-Ultra/SukiSU's KernelPatch patch仓库的[Releases](https://github.com/SukiSU-Ultra/SukiSU_KernelPatch_patch/releases)页面，找到最新的Release，下载patch_linux文件，放入`内核源码/out/arch/arm64/boot`目录下。然后在这个目录打开终端并输入：
+进入SukiSU-Nova/SukiSU's KernelPatch patch仓库的[Releases](https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch/releases)页面，找到最新的Release，下载patch_linux文件，放入`内核源码/out/arch/arm64/boot`目录下。然后在这个目录打开终端并输入：
 
 ```shell
 chmod +x patch_linux

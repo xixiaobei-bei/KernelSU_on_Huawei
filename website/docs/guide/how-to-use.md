@@ -10,8 +10,8 @@ Root 您的设备可能会使保修失效，如果操作不当可能会造成永
 
 |机型名称|机型代码|支持系统|支持情况|所需要求|
 |:---:|:---:|:---:|:---:|:---:|
-|Mate9 系列|MHA|HarmonyOS2.0、EMUI9.0|KernelSU、RKSU、KernelSU-Next、KernelSU-Next+DroidSpace(HarmonyOS2.0)、SukiSU-Ultra、BakaSU|无|
-|Mate10 系列|ALP|EMUI9.1、EMUI9.0|RKSU、SukiSU-Ultra(EMUI9.1)|无|
+|Mate9 系列|MHA|HarmonyOS2.0、EMUI9.0|KernelSU、RKSU、KernelSU-Next、KernelSU-Next+DroidSpace(HarmonyOS2.0)、SukiSU-Nova、BakaSU|无|
+|Mate10 系列|ALP|EMUI9.1、EMUI9.0|RKSU、SukiSU-Nova(EMUI9.1)|无|
 |Mate10 Pro 系列|BLA|EMUI9.1|KernelSU|无|
 |Mate20 Pro 系列|LYA|EMUI9.0|RKSU|无|
 |MateRS 保时捷设计|NEO|EMUI9.0|RKSU|无|
@@ -29,7 +29,7 @@ Root 您的设备可能会使保修失效，如果操作不当可能会造成永
 |Nova 2s 系列|HWI|HarmonyOS2.0|RKSU|无|
 |Nova 3 系列|PAR|HarmonyOS2.0|RKSU|无|
 |Nova 3i 系列|INE|EMUI9.1|RKSU|无|
-|Nova4 系列|VCE|EMUI9.0、HarmonyOS3.0|KernelSU、SukiSU-Ultra、RKSU|无|
+|Nova4 系列|VCE|EMUI9.0、HarmonyOS3.0|KernelSU、SukiSU-Nova、RKSU|无|
 |Nova4e 系列|MAR|EMUI10.0|RKSU|无|
 |Nova 5i 系列|GLK|EMUI9.1|RKSU|无|
 |Nova 5 系列|SEA-AL00、SEA-TL00|EMUI9.1|RKSU|无|
@@ -102,7 +102,7 @@ fastboot reboot
 |KernelSU|v0.9.2|[GithubRelease](https://github.com/tiann/KernelSU/releases/download/v0.9.2/KernelSU_v0.9.2_11682-release.apk)|
 |RKSU|v3.0.0-30-legacy|[GithubReleases](https://github.com/rsuntk/KernelSU/releases/download/v3.0.0-30-legacy/KernelSU_v3.0.0-30-legacy_32334-release.apk)
 |KernelSU-Next|最新版|[GithubReleases](https://github.com/KernelSU-Next/KernelSU-Next/releases)|
-|SukiSU-Ultra|4.1.2|[GithubReleases](https://github.com/SukiSU-Ultra/SukiSU-Ultra/releases/download/v4.1.2/SukiSU_v4.1.2_40545-release.apk)|
+|SukiSU-Nova|4.1.2|[GithubReleases](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/download/v4.1.2/SukiSU_v4.1.2_40545-release.apk)|
 |BakaSU|最新版|[GithubActions](https://github.com/Baka-SU/BakaSU/actions/workflows/build-manager.yml)
 
 :::tip

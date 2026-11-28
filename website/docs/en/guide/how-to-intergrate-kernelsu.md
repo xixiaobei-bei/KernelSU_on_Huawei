@@ -271,12 +271,12 @@ CONFIG_KSU_DEBUG=y
 
 In addition, you can also backport path_umount via the [KernelSU offical webside](https://kernelsu.org/guide/how-to-integrate-for-non-gki.html#manually-modify-the-kernel-source) to enable the module unmount feature.
 
-## Integrate SukiSU-Ultra
+## Integrate SukiSU-Nova
 
 ### 1.Pull the Source Code
 
 ```shell
-curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s builtin
+curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new
 ```
 
 ### 2.Apply patches
@@ -564,7 +564,7 @@ diff -ruN a/security/Makefile b/security/Makefile
 
 :::
 
-### 3.Enable SukiSU-Ultra
+### 3.Enable SukiSU-Nova
 
 Add the following lines to the end of your device's defconfig file:
 
@@ -575,7 +575,7 @@ CONFIG_KSU_MANUAL_HOOK=y
 CONFIG_KSU_MANUAL_SU=y
 ```
 
-To enable SukiSU-Ultra's debug mode, you also need to add:
+To enable SukiSU-Nova's debug mode, you also need to add:
 
 ```text
 CONFIG_KSU_DEBUG=y
