@@ -13,10 +13,10 @@ on:
         type: string
         default: 'curl -LSs "https://raw.githubusercontent.com/rsuntk/KernelSU/main/kernel/setup.sh" | bash -s v3.0.0-30-legacy'
       sukisu_command:
-        description: 'SukiSU-Ultra自定义集成命令'
+        description: 'SukiSU-Nova自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s builtin'
+        default: 'curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new'
       bakasu_command:
         description: 'BakaSU自定义集成命令'
         required: false
@@ -50,20 +50,20 @@ jobs:
         branch:
           - MHA_EMUI9.0_KernelSU
           - MHA_EMUI9.0_KernelSU-Next
-          - MHA_EMUI9.0_SukiSU-Ultra
+          - MHA_EMUI9.0_SukiSU-Nova
           - MHA_EMUI9.0_RKSU
           - MHA_EMUI9.0_BakaSU
           - MHA_EMUI9.0_BakaSU_SuSFS_KPM
           - MHA_HarmonyOS2.0_KernelSU
           - MHA_HarmonyOS2.0_KernelSU-Next
           - MHA_HarmonyOS2.0_KernelSU-Next_DroidSpace
-          - MHA_HarmonyOS2.0_SukiSU-Ultra
+          - MHA_HarmonyOS2.0_SukiSU-Nova
           - MHA_HarmonyOS2.0_RKSU
           - MHA_HarmonyOS2.0_BakaSU
           - MHA_HarmonyOS2.0_BakaSU_SuSFS_KPM
           - DUK_HarmonyOS2.0_KernelSU
           - VCE_EMUI9.0_KernelSU
-          - VCE_EMUI9.0_SukiSU-Ultra
+          - VCE_EMUI9.0_SukiSU-Nova
           - VTR_EMUI9.0_KernelSU
           - VTR_EMUI9.1_KernelSU
           - VTR_HarmonyOS2.0_KernelSU
@@ -80,7 +80,7 @@ jobs:
           - ALP_EMUI9.1_RKSU
           - GLK_EMUI9.1_RKSU
           - ALP_EMUI9.0_RKSU
-          - ALP_EMUI9.1_SukiSU-Ultra
+          - ALP_EMUI9.1_SukiSU-Nova
           - BND_EMUI9.1_RKSU
           - CPN_LineageOS17.1_KernelSU-Next
           - EML_EMUI9.1_KernelSU
@@ -378,8 +378,8 @@ jobs:
                echo "Branch contains RKSU: running RKSU setup"
                rm -rf KernelSU
                ${{ github.event.inputs.rksu_command }}
-             elif [[ "$BRANCH" == *"SukiSU-Ultra"* ]]; then
-                echo "Branch contains SukiSU-Ultra: running SukiSU-Ultra setup"
+             elif [[ "$BRANCH" == *"SukiSU-Nova"* ]]; then
+                echo "Branch contains SukiSU-Nova: running SukiSU-Nova setup"
                 rm -rf KernelSU
                 ${{ github.event.inputs.sukisu_command }}
                 cd KernelSU
@@ -455,7 +455,7 @@ jobs:
             echo "检测到 CONFIG_KPM=y，准备进行内核修补..."
 
             cd ./out/arch/arm64/boot/
-            gh release download --repo SukiSU-Ultra/SukiSU_KernelPatch_patch --pattern "patch_linux"
+            gh release download --repo SukiSU-Nova/SukiSU_KernelPatch_patch --pattern "patch_linux"
             chmod +x ./patch_linux
 
             echo "正在运行 patch_linux 工具..."
