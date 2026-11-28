@@ -215,11 +215,17 @@ jobs:
             ak3="false" ;;
 
           # ---------- kirin970 / os 10 ----------
-          VCE_HarmonyOS3.0|CLT_HarmonyOS3.0)
+          VCE_HarmonyOS3.0)
             DEFCONFIG="merge_kirin970_defconfig"
             os_version="10"
             tool="clang"
             ak3="false" ;;
+
+          CLT_HarmonyOS3.0)
+            DEFCONFIG="merge_kirin970_defconfig"
+            os_version="10"
+            tool="clang"
+            ak3="true" ;;
 
           # ---------- kirin990 / os 10 / clang ----------
           ELS-AL00_EMUI10.1)
