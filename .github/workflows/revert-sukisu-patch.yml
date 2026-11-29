@@ -3,14 +3,18 @@ name: Revert KSU Patch on SukiSU-Nova Branches
 on:
   workflow_dispatch:
     inputs:
-      patch_file:
-        description: '仓库内补丁文件路径（相对仓库根，例如 patches/ksu-hooks.patch）'
+      patch_path:
+        description: '主分支上的补丁路径（相对仓库根）'
         required: true
         default: 'patches/ksu-hooks.patch'
-      branch_pattern:
-        description: '分支名正则（grep -E 语法）'
+      source_branch:
+        description: '补丁所在分支（主分支名）'
         required: true
-        default: 'SukiSU-Nova'
+        default: 'main'
+      branch_pattern:
+        description: '目标分支名正则（grep -E 语法）'
+        required: true
+        default: '^SukiSU-Nova'
       dry_run:
         description: '仅演练，不推送'
         type: boolean
@@ -45,7 +49,7 @@ jobs:
             | grep -E "$PATTERN" \
             | jq -R -s -c 'split("\n") | map(select(length > 0))')
           echo "branches=$branches" >> "$GITHUB_OUTPUT"
-          echo "匹配到的分支：$branches"
+          echo "匹配到：$branches"
 
   revert:
     needs: discover
@@ -57,7 +61,8 @@ jobs:
       matrix:
         branch: ${{ fromJson(needs.discover.outputs.branches) }}
     steps:
-      - uses: actions/checkout@v4
+      - name: 检出目标分支
+        uses: actions/checkout@v4
         with:
           ref: ${{ matrix.branch }}
           fetch-depth: 0
@@ -67,24 +72,34 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: 反向应用补丁
+      - name: 从主分支取补丁
         env:
-          PATCH: ${{ inputs.patch_file }}
+          SRC: ${{ inputs.source_branch }}
+          PATCH: ${{ inputs.patch_path }}
         run: |
           set -euo pipefail
-          if [ ! -f "$PATCH" ]; then
-            echo "::error file=$PATCH::分支 ${{ matrix.branch }} 上不存在补丁文件"
+          git fetch origin "$SRC"
+          # 确认 blob 存在，否则 git show 会静默输出空
+          if ! git cat-file -e "origin/${SRC}:${PATCH}" 2>/dev/null; then
+            echo "::error::主分支 ${SRC} 上不存在 ${PATCH}"
             exit 1
           fi
-          # git apply 默认 -p1，正好剥掉 a/ b/ 前缀
-          git apply -R --verbose --whitespace=nowarn "$PATCH"
+          git show "origin/${SRC}:${PATCH}" > /tmp/ksu-hooks.patch
+          echo "补丁大小：$(wc -c < /tmp/ksu-hooks.patch) 字节"
+          head -n 6 /tmp/ksu-hooks.patch
 
-      - name: 删除补丁文件
-        env:
-          PATCH: ${{ inputs.patch_file }}
+      - name: 预检反向应用
         run: |
           set -euo pipefail
-          git rm -f "$PATCH"
+          if ! git apply -R --check --verbose --whitespace=nowarn /tmp/ksu-hooks.patch; then
+            echo "::error::分支 ${{ matrix.branch }} 无法干净反向应用补丁（上下文已漂移）"
+            exit 1
+          fi
+
+      - name: 反向应用
+        run: |
+          set -euo pipefail
+          git apply -R --verbose --whitespace=nowarn /tmp/ksu-hooks.patch
 
       - name: 提交
         env:
@@ -93,8 +108,8 @@ jobs:
           set -euo pipefail
           git add -A
           if git diff --cached --quiet; then
-            echo "无变化，跳过提交"
             echo "SKIP_COMMIT=1" >> "$GITHUB_ENV"
+            echo "无变化，跳过"
             exit 0
           fi
           git commit -m "revert: 移除 KSU hook 补丁 (${BRANCH})"
@@ -103,12 +118,10 @@ jobs:
         if: env.SKIP_COMMIT != '1' && inputs.dry_run != true
         env:
           BRANCH: ${{ matrix.branch }}
-        run: |
-          set -euo pipefail
-          git push origin "HEAD:${BRANCH}"
+        run: git push origin "HEAD:${BRANCH}"
 
-      - name: 演练模式提示
+      - name: 演练模式
         if: env.SKIP_COMMIT != '1' && inputs.dry_run == true
         run: |
-          echo "dry-run：分支 ${{ matrix.branch }} 的改动已提交但未推送"
+          echo "dry-run 未推送；改动如下："
           git log -1 --stat
