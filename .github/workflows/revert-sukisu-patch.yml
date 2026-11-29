@@ -1,33 +1,3 @@
-name: Revert KSU Patch on SukiSU-Nova Branches
-
-on:
-  workflow_dispatch:
-    inputs:
-      patch_path:
-        description: '主分支上的补丁路径（相对仓库根）'
-        required: true
-        default: 'patches/ksu-hooks.patch'
-      source_branch:
-        description: '补丁所在分支（主分支名）'
-        required: true
-        default: 'main'
-      branch_pattern:
-        description: '目标分支名正则（grep -E 语法）'
-        required: true
-        default: '^SukiSU-Nova'
-      dry_run:
-        description: '仅演练，不推送'
-        type: boolean
-        default: false
-
-permissions:
-  contents: write
-
-concurrency:
-  group: revert-ksu-patch
-  cancel-in-progress: false
-
-jobs:
   discover:
     runs-on: ubuntu-latest
     outputs:
@@ -43,85 +13,21 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --all --prune
+
+          echo "::group::所有远程分支（诊断用）"
+          git for-each-ref --format='%(refname:short)' refs/remotes/origin/ \
+            | sed 's|^origin/||' | sort
+          echo "::endgroup::"
+
+          # awk 不匹配时退出码仍为 0，不会触发 pipefail
           branches=$(git for-each-ref --format='%(refname:short)' refs/remotes/origin/ \
             | sed 's|^origin/||' \
-            | grep -vE '^HEAD$' \
-            | grep -E "$PATTERN" \
+            | awk -v p="$PATTERN" '$0 != "HEAD" && $0 ~ p' \
             | jq -R -s -c 'split("\n") | map(select(length > 0))')
+
           echo "branches=$branches" >> "$GITHUB_OUTPUT"
           echo "匹配到：$branches"
 
-  revert:
-    needs: discover
-    if: needs.discover.outputs.branches != '[]' && needs.discover.outputs.branches != ''
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        branch: ${{ fromJson(needs.discover.outputs.branches) }}
-    steps:
-      - name: 检出目标分支
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ matrix.branch }}
-          fetch-depth: 0
-
-      - name: 配置 git 身份
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-      - name: 从主分支取补丁
-        env:
-          SRC: ${{ inputs.source_branch }}
-          PATCH: ${{ inputs.patch_path }}
-        run: |
-          set -euo pipefail
-          git fetch origin "$SRC"
-          # 确认 blob 存在，否则 git show 会静默输出空
-          if ! git cat-file -e "origin/${SRC}:${PATCH}" 2>/dev/null; then
-            echo "::error::主分支 ${SRC} 上不存在 ${PATCH}"
-            exit 1
+          if [ "$branches" = "[]" ]; then
+            echo "::warning::没有分支匹配 pattern '$PATTERN'，revert job 将被跳过"
           fi
-          git show "origin/${SRC}:${PATCH}" > /tmp/ksu-hooks.patch
-          echo "补丁大小：$(wc -c < /tmp/ksu-hooks.patch) 字节"
-          head -n 6 /tmp/ksu-hooks.patch
-
-      - name: 预检反向应用
-        run: |
-          set -euo pipefail
-          if ! git apply -R --check --verbose --whitespace=nowarn /tmp/ksu-hooks.patch; then
-            echo "::error::分支 ${{ matrix.branch }} 无法干净反向应用补丁（上下文已漂移）"
-            exit 1
-          fi
-
-      - name: 反向应用
-        run: |
-          set -euo pipefail
-          git apply -R --verbose --whitespace=nowarn /tmp/ksu-hooks.patch
-
-      - name: 提交
-        env:
-          BRANCH: ${{ matrix.branch }}
-        run: |
-          set -euo pipefail
-          git add -A
-          if git diff --cached --quiet; then
-            echo "SKIP_COMMIT=1" >> "$GITHUB_ENV"
-            echo "无变化，跳过"
-            exit 0
-          fi
-          git commit -m "revert: 移除 KSU hook 补丁 (${BRANCH})"
-
-      - name: 推送
-        if: env.SKIP_COMMIT != '1' && inputs.dry_run != true
-        env:
-          BRANCH: ${{ matrix.branch }}
-        run: git push origin "HEAD:${BRANCH}"
-
-      - name: 演练模式
-        if: env.SKIP_COMMIT != '1' && inputs.dry_run == true
-        run: |
-          echo "dry-run 未推送；改动如下："
-          git log -1 --stat
