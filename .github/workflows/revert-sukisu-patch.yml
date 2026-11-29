@@ -1,0 +1,114 @@
+name: Revert KSU Patch on SukiSU-Nova Branches
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch_file:
+        description: '仓库内补丁文件路径（相对仓库根，例如 patches/ksu-hooks.patch）'
+        required: true
+        default: 'patches/ksu-hooks.patch'
+      branch_pattern:
+        description: '分支名正则（grep -E 语法）'
+        required: true
+        default: 'SukiSU-Nova'
+      dry_run:
+        description: '仅演练，不推送'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: revert-ksu-patch
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      branches: ${{ steps.list.outputs.branches }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: list
+        env:
+          PATTERN: ${{ inputs.branch_pattern }}
+        run: |
+          set -euo pipefail
+          git fetch --all --prune
+          branches=$(git for-each-ref --format='%(refname:short)' refs/remotes/origin/ \
+            | sed 's|^origin/||' \
+            | grep -vE '^HEAD$' \
+            | grep -E "$PATTERN" \
+            | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          echo "branches=$branches" >> "$GITHUB_OUTPUT"
+          echo "匹配到的分支：$branches"
+
+  revert:
+    needs: discover
+    if: needs.discover.outputs.branches != '[]' && needs.discover.outputs.branches != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        branch: ${{ fromJson(needs.discover.outputs.branches) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+          fetch-depth: 0
+
+      - name: 配置 git 身份
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: 反向应用补丁
+        env:
+          PATCH: ${{ inputs.patch_file }}
+        run: |
+          set -euo pipefail
+          if [ ! -f "$PATCH" ]; then
+            echo "::error file=$PATCH::分支 ${{ matrix.branch }} 上不存在补丁文件"
+            exit 1
+          fi
+          # git apply 默认 -p1，正好剥掉 a/ b/ 前缀
+          git apply -R --verbose --whitespace=nowarn "$PATCH"
+
+      - name: 删除补丁文件
+        env:
+          PATCH: ${{ inputs.patch_file }}
+        run: |
+          set -euo pipefail
+          git rm -f "$PATCH"
+
+      - name: 提交
+        env:
+          BRANCH: ${{ matrix.branch }}
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+            echo "SKIP_COMMIT=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          git commit -m "revert: 移除 KSU hook 补丁 (${BRANCH})"
+
+      - name: 推送
+        if: env.SKIP_COMMIT != '1' && inputs.dry_run != true
+        env:
+          BRANCH: ${{ matrix.branch }}
+        run: |
+          set -euo pipefail
+          git push origin "HEAD:${BRANCH}"
+
+      - name: 演练模式提示
+        if: env.SKIP_COMMIT != '1' && inputs.dry_run == true
+        run: |
+          echo "dry-run：分支 ${{ matrix.branch }} 的改动已提交但未推送"
+          git log -1 --stat
