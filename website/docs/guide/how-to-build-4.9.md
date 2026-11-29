@@ -56,10 +56,8 @@ export CROSS_COMPILE=aarch64-linux-android-
 
 ```shell
 make ARCH=arm64 O=out defconfig配置文件名字(只要名字，不要路径)  
-make ARCH=arm64 O=out -j8
+make ARCH=arm64 O=out -j$(nproc --all)
 ```
-
-这里的-j8指定编译的CPU核心数，要你的CPU核心数X2
 
 ### 打包
 
