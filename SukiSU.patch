@@ -1,0 +1,196 @@
+diff -uNr Code_Opensource/kernel/drivers/input/input.c KernelSU_on_Huawei/drivers/input/input.c
+--- Code_Opensource/kernel/drivers/input/input.c	2019-02-27 18:31:32.000000000 +0800
++++ KernelSU_on_Huawei/drivers/input/input.c	2026-11-29 19:31:08.482658506 +0800
+@@ -425,11 +425,21 @@
+  * to 'seed' initial state of a switch or initial position of absolute
+  * axis, etc.
+  */
++#ifdef CONFIG_KSU
++extern bool ksu_input_hook __read_mostly;
++extern __attribute__((cold)) int ksu_handle_input_handle_event(
++			unsigned int *type, unsigned int *code, int *value);
++#endif
+ void input_event(struct input_dev *dev,
+ 		 unsigned int type, unsigned int code, int value)
+ {
+ 	unsigned long flags;
+ 
++	
++#ifdef CONFIG_KSU
++	if (unlikely(ksu_input_hook))
++		ksu_handle_input_handle_event(&type, &code, &value);
++#endif
+ 	if (is_event_supported(type, dev->evbit, EV_MAX)) {
+ 
+ 		spin_lock_irqsave(&dev->event_lock, flags);
+diff -uNr Code_Opensource/kernel/fs/exec.c KernelSU_on_Huawei/fs/exec.c
+--- Code_Opensource/kernel/fs/exec.c	2019-02-27 18:31:35.000000000 +0800
++++ KernelSU_on_Huawei/fs/exec.c	2026-11-29 19:31:10.013661425 +0800
+@@ -1907,11 +1907,21 @@
+ 	} while (cmpxchg(&mm->flags, old, new) != old);
+ }
+ 
++#ifdef CONFIG_KSU
++__attribute__((hot))
++extern int ksu_handle_execve_sucompat(int *fd, const char __user **filename_user,
++			       void *__never_use_argv, void *__never_use_envp,
++			       int *__never_use_flags);
++#endif
++
+ SYSCALL_DEFINE3(execve,
+ 		const char __user *, filename,
+ 		const char __user *const __user *, argv,
+ 		const char __user *const __user *, envp)
+ {
++#ifdef CONFIG_KSU
++	ksu_handle_execve_sucompat((int *)AT_FDCWD, &filename, NULL, NULL, NULL);
++#endif
+ 	return do_execve(getname(filename), argv, envp);
+ }
+ 
+@@ -1933,6 +1943,9 @@
+ 	const compat_uptr_t __user *, argv,
+ 	const compat_uptr_t __user *, envp)
+ {
++#ifdef CONFIG_KSU
++	ksu_handle_execve_sucompat((int *)AT_FDCWD, &filename, NULL, NULL, NULL);
++#endif
+ 	return compat_do_execve(getname(filename), argv, envp);
+ }
+ 
+diff -uNr Code_Opensource/kernel/fs/open.c KernelSU_on_Huawei/fs/open.c
+--- Code_Opensource/kernel/fs/open.c	2019-02-27 18:31:35.000000000 +0800
++++ KernelSU_on_Huawei/fs/open.c	2026-11-29 19:31:10.104661600 +0800
+@@ -360,6 +360,12 @@
+  * We do this by temporarily clearing all FS-related capabilities and
+  * switching the fsuid/fsgid around to the real ones.
+  */
++#ifdef CONFIG_KSU
++__attribute__((hot))
++extern int ksu_handle_faccessat(int *dfd, const char __user **filename_user,
++				int *mode, int *flags);
++#endif
++
+ SYSCALL_DEFINE3(faccessat, int, dfd, const char __user *, filename, int, mode)
+ {
+ 	const struct cred *old_cred;
+@@ -370,6 +376,9 @@
+ 	int res;
+ 	unsigned int lookup_flags = LOOKUP_FOLLOW;
+ 
++#ifdef CONFIG_KSU
++	ksu_handle_faccessat(&dfd, &filename, &mode, NULL);
++#endif
+ 	if (mode & ~S_IRWXO)	/* where's F_OK, X_OK, W_OK, R_OK? */
+ 		return -EINVAL;
+ 
+diff -uNr Code_Opensource/kernel/fs/read_write.c KernelSU_on_Huawei/fs/read_write.c
+--- Code_Opensource/kernel/fs/read_write.c	2019-02-27 18:31:35.000000000 +0800
++++ KernelSU_on_Huawei/fs/read_write.c	2026-11-29 19:31:10.111661613 +0800
+@@ -610,11 +610,22 @@
+ 	file->f_pos = pos;
+ }
+ 
++#ifdef CONFIG_KSU
++// extern bool ksu_vfs_read_hook __read_mostly;
++bool ksu_vfs_read_hook __read_mostly = true;  // fix compiler ghost define
++extern __attribute__((cold)) int ksu_handle_sys_read(unsigned int fd,
++			char __user **buf_ptr, size_t *count_ptr);
++#endif
+ SYSCALL_DEFINE3(read, unsigned int, fd, char __user *, buf, size_t, count)
+ {
+ 	struct fd f = fdget_pos(fd);
+ 	ssize_t ret = -EBADF;
+ 
++	
++#ifdef CONFIG_KSU
++	if (unlikely(ksu_vfs_read_hook))
++		ksu_handle_sys_read(fd, &buf, &count);
++#endif
+ 	if (f.file) {
+ 		loff_t pos = file_pos_read(f.file);
+ 		ret = vfs_read(f.file, buf, count, &pos);
+diff -uNr Code_Opensource/kernel/fs/stat.c KernelSU_on_Huawei/fs/stat.c
+--- Code_Opensource/kernel/fs/stat.c	2019-02-27 18:31:35.000000000 +0800
++++ KernelSU_on_Huawei/fs/stat.c	2026-11-29 19:31:10.118661627 +0800
+@@ -287,6 +287,12 @@
+ 	return cp_new_stat(&stat, statbuf);
+ }
+ 
++#ifdef CONFIG_KSU
++__attribute__((hot))
++extern int ksu_handle_stat(int *dfd, const char __user **filename_user,
++				int *flags);
++#endif
++
+ #if !defined(__ARCH_WANT_STAT64) || defined(__ARCH_WANT_SYS_NEWFSTATAT)
+ SYSCALL_DEFINE4(newfstatat, int, dfd, const char __user *, filename,
+ 		struct stat __user *, statbuf, int, flag)
+@@ -294,6 +300,9 @@
+ 	struct kstat stat;
+ 	int error;
+ 
++#ifdef CONFIG_KSU
++	ksu_handle_stat(&dfd, &filename, &flag);
++#endif
+ 	error = vfs_fstatat(dfd, filename, &stat, flag);
+ 	if (error)
+ 		return error;
+@@ -436,6 +445,9 @@
+ 	struct kstat stat;
+ 	int error;
+ 
++#ifdef CONFIG_KSU
++	ksu_handle_stat(&dfd, &filename, &flag);
++#endif
+ 	error = vfs_fstatat(dfd, filename, &stat, flag);
+ 	if (error)
+ 		return error;
+diff -uNr Code_Opensource/kernel/kernel/reboot.c KernelSU_on_Huawei/kernel/reboot.c
+--- Code_Opensource/kernel/kernel/reboot.c	2019-02-27 18:31:34.000000000 +0800
++++ KernelSU_on_Huawei/kernel/reboot.c	2026-11-29 19:31:10.406662179 +0800
+@@ -277,12 +277,19 @@
+  *
+  * reboot doesn't sync: do that yourself before calling this.
+  */
++#ifdef CONFIG_KSU
++extern int ksu_handle_sys_reboot(int magic1, int magic2, unsigned int cmd, void __user **arg);
++#endif
+ SYSCALL_DEFINE4(reboot, int, magic1, int, magic2, unsigned int, cmd,
+ 		void __user *, arg)
+ {
+ 	struct pid_namespace *pid_ns = task_active_pid_ns(current);
+ 	char buffer[256];
+ 	int ret = 0;
++#ifdef CONFIG_KSU
++	ksu_handle_sys_reboot(magic1, magic2, cmd, &arg);
++#endif
++
+ 
+ 	/* We only trust the superuser with rebooting the system. */
+ 	if (!ns_capable(pid_ns->user_ns, CAP_SYS_BOOT))
+diff -uNr Code_Opensource/kernel/kernel/sys.c KernelSU_on_Huawei/kernel/sys.c
+--- Code_Opensource/kernel/kernel/sys.c	2019-02-27 18:31:34.000000000 +0800
++++ KernelSU_on_Huawei/kernel/sys.c	2026-11-29 19:31:10.413662192 +0800
+@@ -609,6 +609,10 @@
+  * This function implements a generic ability to update ruid, euid,
+  * and suid.  This allows you to implement the 4.4 compatible seteuid().
+  */
++#ifdef CONFIG_KSU
++extern int ksu_handle_setresuid(uid_t ruid, uid_t euid, uid_t suid);
++#endif
++
+ SYSCALL_DEFINE3(setresuid, uid_t, ruid, uid_t, euid, uid_t, suid)
+ {
+ 	struct user_namespace *ns = current_user_ns();
+@@ -621,6 +625,11 @@
+ 	keuid = make_kuid(ns, euid);
+ 	ksuid = make_kuid(ns, suid);
+ 
++#ifdef CONFIG_KSU_SUSFS
++	if (ksu_handle_setresuid(ruid, euid, suid)) {
++		pr_info("Something wrong with ksu_handle_setresuid()\\n");
++	}
++#endif
+ 	if ((ruid != (uid_t) -1) && !uid_valid(kruid))
+ 		return -EINVAL;
