@@ -99,51 +99,54 @@ jobs:
 
       - name: 预检反向应用
         run: |
-          set -uo pipefail     # 故意不用 -e，要捕获 patch 的退出码
+          set -uo pipefail
+          set +e                       # ← 关掉外层 -e，否则命令替换失败会直接杀脚本
           out=$(patch -p1 -R --dry-run --batch --no-backup-if-mismatch \
                   < /tmp/ksu-hooks.patch 2>&1)
           rc=$?
+          set -e                       # ← 恢复，后续逻辑照常遇错即停
+
+          echo "patch rc=$rc"
+          echo "----- patch 输出开始 -----"
           echo "$out"
-          if [ $rc -eq 0 ]; then
+          echo "----- patch 输出结束 -----"
+
+          if [ "$rc" -eq 0 ]; then
             echo "预检通过"
             exit 0
           fi
           if echo "$out" | grep -qiE 'malformed|garbage|corrupt|unexpected end'; then
             echo "::error::补丁文件本身损坏（不是上下文漂移）。请在本地重新生成补丁，cat -A 自检后重新提交主分支。"
-          elif echo "$out" | grep -qiE 'FAILED|does not apply|Reversed'; then
-            echo "::error::分支 ${{ matrix.branch }} 的代码与补丁上下文不一致或已经反向应用过，需人工处理。"
+          elif echo "$out" | grep -qiE 'FAILED|does not apply|Reversed|can.t find file'; then
+            echo "::error::分支 ${{ matrix.branch }} 的代码与补丁上下文不一致、文件缺失或已经反向应用过，需人工处理。"
           else
             echo "::error::预检失败，rc=$rc，详见上方输出。"
           fi
-          exit $rc
+          exit "$rc"
 
       - name: 反向应用
-        id: apply
         run: |
           set -uo pipefail
-          # 清掉可能残留的 .rej / .orig
           find . -name '*.rej' -delete
           find . -name '*.orig' -delete
 
+          set +e
           out=$(patch -p1 -R --batch --no-backup-if-mismatch \
                   < /tmp/ksu-hooks.patch 2>&1)
           rc=$?
+          set -e
+
+          echo "patch rc=$rc"
           echo "$out"
 
-          if [ $rc -ne 0 ]; then
+          if [ "$rc" -ne 0 ]; then
             echo "::error::patch 返回 rc=$rc"
             find . -name '*.rej' -print
-            exit $rc
+            exit "$rc"
           fi
-
-          # patch 有 fuzz 或 offset 时 rc 仍为 0，但会打印警告，提示一下
           if echo "$out" | grep -qiE 'with fuzz|offset'; then
-            echo "::warning::部分 hunk 带 fuzz/offset 应用，建议人工核对 ${{ matrix.branch }}"
+            echo "::warning::部分 hunk 带 fuzz/offset，建议人工核对 ${{ matrix.branch }}"
           fi
-
-          # 清理 patch 可能留下的备份
-          find . -name '*.rej' -delete
-          find . -name '*.orig' -delete
 
       - name: 提交
         env:
