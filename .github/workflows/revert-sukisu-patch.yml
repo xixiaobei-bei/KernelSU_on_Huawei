@@ -72,17 +72,6 @@ jobs:
       matrix:
         branch: ${{ fromJson(needs.discover.outputs.branches) }}
     steps:
-      - name: 检出目标分支
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ matrix.branch }}
-          fetch-depth: 0
-
-      - name: 配置 git 身份
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
       - name: 从主分支取补丁
         env:
           SRC: ${{ inputs.source_branch }}
@@ -90,27 +79,60 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin "$SRC"
-          # 确认 blob 存在，否则 git show 会静默输出空
           if ! git cat-file -e "origin/${SRC}:${PATCH}" 2>/dev/null; then
             echo "::error::主分支 ${SRC} 上不存在 ${PATCH}"
             exit 1
           fi
           git show "origin/${SRC}:${PATCH}" > /tmp/ksu-hooks.patch
           echo "补丁大小：$(wc -c < /tmp/ksu-hooks.patch) 字节"
-          head -n 6 /tmp/ksu-hooks.patch
 
       - name: 预检反向应用
         run: |
-          set -euo pipefail
-          if ! git apply -R --check --verbose --whitespace=nowarn /tmp/ksu-hooks.patch; then
-            echo "::error::分支 ${{ matrix.branch }} 无法干净反向应用补丁（上下文已漂移）"
-            exit 1
+          set -uo pipefail     # 故意不用 -e，要捕获 patch 的退出码
+          out=$(patch -p1 -R --dry-run --batch --no-backup-if-mismatch \
+                  < /tmp/ksu-hooks.patch 2>&1)
+          rc=$?
+          echo "$out"
+          if [ $rc -eq 0 ]; then
+            echo "预检通过"
+            exit 0
           fi
+          if echo "$out" | grep -qiE 'malformed|garbage|corrupt|unexpected end'; then
+            echo "::error::补丁文件本身损坏（不是上下文漂移）。请在本地重新生成补丁，cat -A 自检后重新提交主分支。"
+          elif echo "$out" | grep -qiE 'FAILED|does not apply|Reversed'; then
+            echo "::error::分支 ${{ matrix.branch }} 的代码与补丁上下文不一致或已经反向应用过，需人工处理。"
+          else
+            echo "::error::预检失败，rc=$rc，详见上方输出。"
+          fi
+          exit $rc
 
       - name: 反向应用
+        id: apply
         run: |
-          set -euo pipefail
-          git apply -R --verbose --whitespace=nowarn /tmp/ksu-hooks.patch
+          set -uo pipefail
+          # 清掉可能残留的 .rej / .orig
+          find . -name '*.rej' -delete
+          find . -name '*.orig' -delete
+
+          out=$(patch -p1 -R --batch --no-backup-if-mismatch \
+                  < /tmp/ksu-hooks.patch 2>&1)
+          rc=$?
+          echo "$out"
+
+          if [ $rc -ne 0 ]; then
+            echo "::error::patch 返回 rc=$rc"
+            find . -name '*.rej' -print
+            exit $rc
+          fi
+
+          # patch 有 fuzz 或 offset 时 rc 仍为 0，但会打印警告，提示一下
+          if echo "$out" | grep -qiE 'with fuzz|offset'; then
+            echo "::warning::部分 hunk 带 fuzz/offset 应用，建议人工核对 ${{ matrix.branch }}"
+          fi
+
+          # 清理 patch 可能留下的备份
+          find . -name '*.rej' -delete
+          find . -name '*.orig' -delete
 
       - name: 提交
         env:
