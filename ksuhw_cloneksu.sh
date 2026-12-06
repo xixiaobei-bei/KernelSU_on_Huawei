@@ -21,4 +21,4 @@ static inline char *ksu_kmemdup_nul(const char *s, size_t len, gfp_t gfp)\
 \t}\
 \treturn buf;\
 }' \
-  drivers/kernelsu/feature/selinux_hide.c
+  drivers/kernelsu/feature/selinux_hide/selinux_hide.c
