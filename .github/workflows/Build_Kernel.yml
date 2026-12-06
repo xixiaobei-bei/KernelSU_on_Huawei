@@ -102,6 +102,8 @@ jobs:
           - AGS2_EMUI9.1_RKSU
           - SHT_EMUI9.1_RKSU
           - CLT_HarmonyOS3.0_RKSU
+          - HMA_EMUI9.0_SukiSU-Nova
+          - SEA_HarmonyOS4.0_SukiSU-Nova
         pm: [false, true]
 
     steps:
@@ -168,14 +170,14 @@ jobs:
             ak3="false" ;;
 
           # ---------- kirin980 / os 9 / gcc ----------
-          LYA_EMUI9.0|SEA-AL10-TL10-TL10HKA_EMUI9.1|ELE_EMUI9.1)
+          LYA_EMUI9.0|SEA-AL10-TL10-TL10HKA_EMUI9.1|ELE_EMUI9.1|HMA_EMUI9.0)
             DEFCONFIG="merge_kirin980_defconfig"
             os_version="9"
             tool="gcc"
             ak3="false" ;;
 
           # ---------- kirin980 / os 10 / clang ----------
-          ELE_HarmonyOS2.0)
+          ELE_HarmonyOS2.0|SEA_HarmonyOS4.0)
             DEFCONFIG="merge_kirin980_defconfig"
             os_version="10"
             tool="clang"
