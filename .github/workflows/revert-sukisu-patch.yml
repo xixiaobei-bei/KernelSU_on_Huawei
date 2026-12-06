@@ -72,6 +72,17 @@ jobs:
       matrix:
         branch: ${{ fromJson(needs.discover.outputs.branches) }}
     steps:
+      - name: 检出目标分支
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+          fetch-depth: 0
+
+      - name: 配置 git 身份
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: 从主分支取补丁
         env:
           SRC: ${{ inputs.source_branch }}
