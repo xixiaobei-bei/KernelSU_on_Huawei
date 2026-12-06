@@ -22,7 +22,7 @@ on:
         description: 'RKSU自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSs "https://raw.githubusercontent.com/xixiaobei-bei/KernelSU/main/kernel/setup.sh" | bash
+        default: 'curl -LSs "https://raw.githubusercontent.com/xixiaobei-bei/KernelSU/main/kernel/setup.sh" | bash'
       sukisu_command:
         description: 'SukiSU-Nova自定义集成命令'
         required: false
