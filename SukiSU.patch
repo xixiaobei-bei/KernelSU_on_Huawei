@@ -1,6 +1,6 @@
-diff -uNr Code_Opensource/kernel/drivers/input/input.c KernelSU_on_Huawei/drivers/input/input.c
---- Code_Opensource/kernel/drivers/input/input.c	2019-02-27 18:31:32.000000000 +0800
-+++ KernelSU_on_Huawei/drivers/input/input.c	2026-11-29 19:31:08.482658506 +0800
+diff -uNr a/drivers/input/input.c b/drivers/input/input.c
+--- a/drivers/input/input.c	2019-02-27 18:31:32.000000000 +0800
++++ b/drivers/input/input.c	2026-11-29 19:31:08.482658506 +0800
 @@ -425,11 +425,21 @@
   * to 'seed' initial state of a switch or initial position of absolute
   * axis, etc.
@@ -23,9 +23,9 @@ diff -uNr Code_Opensource/kernel/drivers/input/input.c KernelSU_on_Huawei/driver
  	if (is_event_supported(type, dev->evbit, EV_MAX)) {
  
  		spin_lock_irqsave(&dev->event_lock, flags);
-diff -uNr Code_Opensource/kernel/fs/exec.c KernelSU_on_Huawei/fs/exec.c
---- Code_Opensource/kernel/fs/exec.c	2019-02-27 18:31:35.000000000 +0800
-+++ KernelSU_on_Huawei/fs/exec.c	2026-11-29 19:31:10.013661425 +0800
+diff -uNr a/fs/exec.c b/fs/exec.c
+--- a/fs/exec.c	2019-02-27 18:31:35.000000000 +0800
++++ b/fs/exec.c	2026-11-29 19:31:10.013661425 +0800
 @@ -1907,11 +1907,21 @@
  	} while (cmpxchg(&mm->flags, old, new) != old);
  }
@@ -58,9 +58,9 @@ diff -uNr Code_Opensource/kernel/fs/exec.c KernelSU_on_Huawei/fs/exec.c
  	return compat_do_execve(getname(filename), argv, envp);
  }
  
-diff -uNr Code_Opensource/kernel/fs/open.c KernelSU_on_Huawei/fs/open.c
---- Code_Opensource/kernel/fs/open.c	2019-02-27 18:31:35.000000000 +0800
-+++ KernelSU_on_Huawei/fs/open.c	2026-11-29 19:31:10.104661600 +0800
+diff -uNr a/fs/open.c b/fs/open.c
+--- a/fs/open.c	2019-02-27 18:31:35.000000000 +0800
++++ b/fs/open.c	2026-11-29 19:31:10.104661600 +0800
 @@ -360,6 +360,12 @@
   * We do this by temporarily clearing all FS-related capabilities and
   * switching the fsuid/fsgid around to the real ones.
@@ -84,9 +84,9 @@ diff -uNr Code_Opensource/kernel/fs/open.c KernelSU_on_Huawei/fs/open.c
  	if (mode & ~S_IRWXO)	/* where's F_OK, X_OK, W_OK, R_OK? */
  		return -EINVAL;
  
-diff -uNr Code_Opensource/kernel/fs/read_write.c KernelSU_on_Huawei/fs/read_write.c
---- Code_Opensource/kernel/fs/read_write.c	2019-02-27 18:31:35.000000000 +0800
-+++ KernelSU_on_Huawei/fs/read_write.c	2026-11-29 19:31:10.111661613 +0800
+diff -uNr a/fs/read_write.c b/fs/read_write.c
+--- a/fs/read_write.c	2019-02-27 18:31:35.000000000 +0800
++++ b/fs/read_write.c	2026-11-29 19:31:10.111661613 +0800
 @@ -610,11 +610,22 @@
  	file->f_pos = pos;
  }
@@ -110,9 +110,9 @@ diff -uNr Code_Opensource/kernel/fs/read_write.c KernelSU_on_Huawei/fs/read_writ
  	if (f.file) {
  		loff_t pos = file_pos_read(f.file);
  		ret = vfs_read(f.file, buf, count, &pos);
-diff -uNr Code_Opensource/kernel/fs/stat.c KernelSU_on_Huawei/fs/stat.c
---- Code_Opensource/kernel/fs/stat.c	2019-02-27 18:31:35.000000000 +0800
-+++ KernelSU_on_Huawei/fs/stat.c	2026-11-29 19:31:10.118661627 +0800
+diff -uNr a/fs/stat.c b/fs/stat.c
+--- a/fs/stat.c	2019-02-27 18:31:35.000000000 +0800
++++ b/fs/stat.c	2026-11-29 19:31:10.118661627 +0800
 @@ -287,6 +287,12 @@
  	return cp_new_stat(&stat, statbuf);
  }
@@ -146,9 +146,9 @@ diff -uNr Code_Opensource/kernel/fs/stat.c KernelSU_on_Huawei/fs/stat.c
  	error = vfs_fstatat(dfd, filename, &stat, flag);
  	if (error)
  		return error;
-diff -uNr Code_Opensource/kernel/kernel/reboot.c KernelSU_on_Huawei/kernel/reboot.c
---- Code_Opensource/kernel/kernel/reboot.c	2019-02-27 18:31:34.000000000 +0800
-+++ KernelSU_on_Huawei/kernel/reboot.c	2026-11-29 19:31:10.406662179 +0800
+diff -uNr a/kernel/reboot.c b/kernel/reboot.c
+--- a/kernel/reboot.c	2019-02-27 18:31:34.000000000 +0800
++++ b/kernel/reboot.c	2026-11-29 19:31:10.406662179 +0800
 @@ -277,12 +277,19 @@
   *
   * reboot doesn't sync: do that yourself before calling this.
@@ -169,9 +169,9 @@ diff -uNr Code_Opensource/kernel/kernel/reboot.c KernelSU_on_Huawei/kernel/reboo
  
  	/* We only trust the superuser with rebooting the system. */
  	if (!ns_capable(pid_ns->user_ns, CAP_SYS_BOOT))
-diff -uNr Code_Opensource/kernel/kernel/sys.c KernelSU_on_Huawei/kernel/sys.c
---- Code_Opensource/kernel/kernel/sys.c	2019-02-27 18:31:34.000000000 +0800
-+++ KernelSU_on_Huawei/kernel/sys.c	2026-11-29 19:31:10.413662192 +0800
+diff -uNr a/kernel/sys.c b/kernel/sys.c
+--- a/kernel/sys.c	2019-02-27 18:31:34.000000000 +0800
++++ b/kernel/sys.c	2026-11-29 19:31:10.413662192 +0800
 @@ -609,6 +609,10 @@
   * This function implements a generic ability to update ruid, euid,
   * and suid.  This allows you to implement the 4.4 compatible seteuid().
