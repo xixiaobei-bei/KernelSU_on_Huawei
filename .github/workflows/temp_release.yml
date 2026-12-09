@@ -32,13 +32,14 @@ jobs:
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
           echo "使用 run: $RUN_ID"
 
-      - name: Download artifacts
-        uses: actions/download-artifact@v8.0.2
+      - name: Download artifacts (throttled)
+        uses: ydshieh/download-artifact@034d574170fc2fbcc74842d25304666dad52f1ad
         with:
           run-id: ${{ steps.get_run.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ./artifacts
           skip-decompress: true
+          chunk-delay: 1000      # 每批 5 个下载之间暂停 1 秒，避开二级速率限制
 
       - name: List downloaded files
         run: |
