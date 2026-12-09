@@ -25,16 +25,25 @@ jobs:
             --workflow Build_Kernel.yml \
             --status completed --limit 1 \
             --json databaseId --jq '.[0].databaseId')
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then
+            echo "::error::找不到已完成的运行"
+            exit 1
+          fi
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
           echo "使用 run: $RUN_ID"
 
       - name: Download artifacts
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.get_run.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ./artifacts
+          skip-decompress: true
+
+      - name: List downloaded files
         run: |
-          gh run download ${{ steps.get_run.outputs.run_id }} \
-            --repo "${{ github.repository }}" \
-            --dir ./artifacts
+          echo "文件总数: $(find ./artifacts -type f | wc -l)"
+          find ./artifacts -type f | head -20
 
       - name: Delete existing release
         env:
