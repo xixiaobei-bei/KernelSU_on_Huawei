@@ -23,4 +23,4 @@ static inline char *ksu_kmemdup_nul(const char *s, size_t len, gfp_t gfp)\
 }' \
   drivers/kernelsu/feature/selinux_hide/selinux_hide.c
 
-cd /__w/KernelSU_on_Huawei/KernelSU_on_Huawei/kernel-source && sed -i '/EXPORT_SYMBOL(kmemdup_nul)/d' mm/util.c && echo 'EXPORT_SYMBOL(kmemdup_nul);' >> mm/util.c
+cd /__w/KernelSU_on_Huawei/KernelSU_on_Huawei/kernel-source
