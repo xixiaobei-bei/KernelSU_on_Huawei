@@ -13,12 +13,14 @@ Root 您的设备可能会使保修失效，如果操作不当可能会造成永
 |Mate9 系列|MHA|HarmonyOS2.0、EMUI9.0|KernelSU、RKSU、KernelSU-Next、KernelSU-Next+DroidSpace(HarmonyOS2.0)、SukiSU-Nova、BakaSU|无|
 |Mate10 系列|ALP|EMUI9.1、EMUI9.0|RKSU、SukiSU-Nova(EMUI9.1)|无|
 |Mate10 Pro 系列|BLA|EMUI9.1|KernelSU|无|
+|Mate20 系列|HMA|EMUI9.1|SukiSU-Nova|无|
 |Mate20 Pro 系列|LYA|EMUI9.0|RKSU|无|
 |MateRS 保时捷设计|NEO|EMUI9.0|RKSU|无|
 |P10 系列|VTR|EMUI9.0、EMUI9.1、HarmonyOS2.0|KernelSU|无|
 |P10 Plus 系列|VKY|EMUI9.0、HarmonyOS2.0|RKSU|无|
 |P20 系列|EML|EMUI9.1|KernelSU|无|
-|P30 系列|ELE|EMUI9.1|RKSU|无|
+|P20 Pro 系列|CLT|EMUI9.1|KernelSU|无|
+|P30 系列|ELE|EMUI9.1、HarmonyOS2.0|RKSU|无|
 |P40 系列|ELS|EMUI10.1|RKSU|无|
 |荣耀7X 系列|BND|EMUI9.1|RKSU|无|
 |荣耀V9 系列|DUK|HarmonyOS2.0|KernelSU|无|
@@ -26,6 +28,7 @@ Root 您的设备可能会使保修失效，如果操作不当可能会造成永
 |荣耀9X 系列|HLK|EMUI10.1|RKSU|无|
 |荣耀10 Lite 系列|HRY|EMUI9.1|RKSU|无|
 |荣耀Play 系列|COR|EMUI9.1|RKSU|无|
+|荣耀平板5 系列|AGS2|EMUI9.1|RKSU|无|
 |Nova 2s 系列|HWI|HarmonyOS2.0|RKSU|无|
 |Nova 3 系列|PAR|HarmonyOS2.0|RKSU|无|
 |Nova 3i 系列|INE|EMUI9.1|RKSU|无|
@@ -33,7 +36,7 @@ Root 您的设备可能会使保修失效，如果操作不当可能会造成永
 |Nova4e 系列|MAR|EMUI10.0|RKSU|无|
 |Nova 5i 系列|GLK|EMUI9.1|RKSU|无|
 |Nova 5 系列|SEA-AL00、SEA-TL00|EMUI9.1|RKSU|无|
-|Nova 5 Pro 系列|SEA-AL10、SEA-TL10、SEA-TL10HKA|EMUI9.1|BakaSU|无|
+|Nova 5 Pro 系列|SEA-AL10、SEA-TL10、SEA-TL10HKA|EMUI9.1、HarmonyOS4.0(SukiSU-Nova)|BakaSU、SukiSU-Nova(HarmonyOS4.0)|无|
 |Nova 7 SE 系列|CDY|HarmonyOS2.0、HarmonyOS3.0|RKSU|无|
 |畅享8 系列|LDN|EMUI8.0|BakaSU|无|
 |畅享9 Plus 系列|JKM|EMUI9.1、HarmonyOS2.0|KernelSU|无|
@@ -41,6 +44,7 @@ Root 您的设备可能会使保修失效，如果操作不当可能会造成永
 |畅享10 Plus 系列|STK|EMUI9.1|RKSU|无|
 |畅享8 Plus 系列|FLA|EMUI9.1|RKSU|无|
 |华为平板M3青春版 系列|CPN|LineageOS17.1|KernelSU-Next|[所需底包](https://www.coolapk.com/feed/62006426?s=MTU5NjM4YzUxYmZkYjY0ZzZhMTZkYjM2ega1621)|
+|华为平板M5 系列|SHT|EMUI9.1|RKSU|无|
 
 ## 下载内核映像文件
 
