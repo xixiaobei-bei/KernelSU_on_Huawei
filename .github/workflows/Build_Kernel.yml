@@ -104,6 +104,9 @@ jobs:
           - CLT_HarmonyOS3.0_RKSU
           - HMA_EMUI9.0_SukiSU-Nova
           - SEA_HarmonyOS4.0_SukiSU-Nova
+          - PCT_EMUI9.1_SukiSU-Nova
+          - SPN_EMUI9.1_SukiSU-Nova
+          - BLA_HarmonyOS2.0_SukiSU-Nova
         pm: [false, true]
 
     steps:
@@ -156,17 +159,17 @@ jobs:
             ak3="false" ;;
 
           # ---------- kirin710 / os 9 / gcc ----------
-          JKM_EMUI9.1|JKM_HarmonyOS2.0|STK_EMUI9.1|INE_EMUI9.1|GLK_EMUI9.1|HRY_EMUI9.1|POT_EMUI9.0)
+          JKM_EMUI9.1|JKM_HarmonyOS2.0|STK_EMUI9.1|INE_EMUI9.1|GLK_EMUI9.1|HRY_EMUI9.1|POT_EMUI9.0|VCE_EMUI9.0|ALP_EMUI9.1|ALP_EMUI9.0|EML_EMUI9.1|BLA_EMUI9.1|PAR_HarmonyOS2.0|NEO_EMUI9.0|COR_EMUI9.1)
             DEFCONFIG="merge_kirin710_defconfig"
             os_version="9"
             tool="gcc"
             ak3="false" ;;
 
           # ---------- kirin970 / os 9 / gcc ----------
-          VCE_EMUI9.0|ALP_EMUI9.1|ALP_EMUI9.0|EML_EMUI9.1|BLA_EMUI9.1|PAR_HarmonyOS2.0|NEO_EMUI9.0|COR_EMUI9.1)
+          BLA_HarmonyOS2.0)
             DEFCONFIG="merge_kirin970_defconfig"
-            os_version="9"
-            tool="gcc"
+            os_version="10"
+            tool="clang"
             ak3="false" ;;
 
           # ---------- kirin980 / os 9 / gcc ----------
@@ -191,7 +194,7 @@ jobs:
             ak3="false" ;;
 
           # ---------- orlando ----------
-          SEA-AL00-TL00_EMUI9.1)
+          SEA-AL00-TL00_EMUI9.1|SPN_EMUI9.1)
             DEFCONFIG="merge_orlando_defconfig"
             os_version="9"
             tool="gcc"
