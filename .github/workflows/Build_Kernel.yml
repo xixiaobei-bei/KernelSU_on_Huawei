@@ -529,19 +529,46 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
 
     steps:
-      - name: Download all build artifacts
-        uses: actions/download-artifact@v4
+      - name: Download all build artifacts (throttled)
+        uses: ydshieh/download-artifact@034d574170fc2fbcc74842d25304666dad52f1ad
         with:
           path: ./all-artifacts
+          skip-decompress: true      # 产物是 archive:false 上传的，不解 zip
+          chunk-size: 1              # 完全串行下载，避免并发触发 secondary rate limit
+          chunk-delay: 2             # 每个之间再等 2 秒
 
-      - name: Draft a new Release and upload files
-        uses: softprops/action-gh-release@v2
-        with:
-          name: ${{ github.event.inputs.version }}
-          tag_name: ${{ github.event.inputs.version }}
-          files: ./all-artifacts/*/*.*
-          draft: true
+      - name: List downloaded files
+        run: |
+          echo "文件总数: $(find ./all-artifacts -type f | wc -l)"
+          find ./all-artifacts -type f | head -20
+
+      - name: Create draft release and upload files
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.version }}"
+
+          # 同名 Release（含 draft）已存在则直接失败，不做删除
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "::error::Release '$TAG' 已存在（可能是之前的 draft 或已发布版本）。请更换 version 或先手动删除后再试。"
+            exit 1
+          fi
+
+          # 创建空 draft
+          gh release create "$TAG" \
+            --repo "${{ github.repository }}" \
+            --title "$TAG" \
+            --notes "Build artifacts from run ${{ github.run_id }}" \
+            --draft
+
+          # 串行上传，每个文件之间停 1 秒，避开 secondary rate limit
+          find ./all-artifacts -type f | sort | while read -r f; do
+            echo "Uploading $f ..."
+            gh release upload "$TAG" "$f" \
+              --repo "${{ github.repository }}" \
+              --clobber
+            sleep 1
+          done
