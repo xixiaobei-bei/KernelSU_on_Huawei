@@ -23,6 +23,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
+          # 创建最小内核骨架，让 setup.sh 的前置检查通过
+          mkdir -p drivers arch/arm64/configs
+          touch Makefile drivers/Kconfig drivers/Makefile
+
           case "${{ matrix.ksu_type }}" in
             KernelSU-Next) rm -rf KernelSU-Next; ${{ inputs.ksunext_command }} ;;
             KernelSU)      rm -rf KernelSU;      ${{ inputs.ksu_command }} ;;
