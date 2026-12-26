@@ -1,0 +1,43 @@
+name: Prepare KernelSU Sources
+
+on:
+  workflow_call:
+    inputs:
+      ksunext_command: { type: string, required: false, default: '' }
+      ksu_command:      { type: string, required: false, default: '' }
+      rksu_command:     { type: string, required: false, default: '' }
+      sukisu_command:   { type: string, required: false, default: '' }
+      bakasu_command:   { type: string, required: false, default: '' }
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        ksu_type: [KernelSU, KernelSU-Next, RKSU, SukiSU-Nova, BakaSU]
+    steps:
+      - name: Fetch source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          case "${{ matrix.ksu_type }}" in
+            KernelSU-Next) rm -rf KernelSU-Next; ${{ inputs.ksunext_command }} ;;
+            KernelSU)      rm -rf KernelSU;      ${{ inputs.ksu_command }} ;;
+            RKSU)          rm -rf KernelSU;      ${{ inputs.rksu_command }} ;;
+            SukiSU-Nova)   rm -rf KernelSU;      ${{ inputs.sukisu_command }} ;;
+            BakaSU)        rm -rf KernelSU;      ${{ inputs.bakasu_command }} ;;
+          esac
+          true
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ksu-src-${{ matrix.ksu_type }}
+          path: |
+            KernelSU
+            KernelSU-Next
+          if-no-files-found: error
+          retention-days: 1

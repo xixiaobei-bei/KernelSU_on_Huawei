@@ -35,7 +35,17 @@ on:
         default: 'curl -LSsf --retry 3 --retry-delay 5 -H "Authorization: Bearer $GH_TOKEN" "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash'
 
 jobs:
+  prepare:
+    uses: ./.github/workflows/Prepare_KernelSU_Sources.yml
+    with:
+      ksunext_command:  ${{ github.event.inputs.ksunext_command }}
+      ksu_command:      'curl -LSsf --retry 3 --retry-delay 5 -H "Authorization: Bearer $GH_TOKEN" "https://raw.githubusercontent.com/tiann/KernelSU/main/kernel/setup.sh" | bash -s v0.9.2'
+      rksu_command:     ${{ github.event.inputs.rksu_command }}
+      sukisu_command:   ${{ github.event.inputs.sukisu_command }}
+      bakasu_command:   ${{ github.event.inputs.bakasu_command }}
+
   build:
+    needs: prepare
     runs-on: ubuntu-latest
     container:
       image: ubuntu:20.04
@@ -338,43 +348,33 @@ jobs:
           cd ../../../../
         fi
 
-    - name: Prepare KernelSU sources (branch-specific)
+    - name: Determine KSU type
+      id: ksu_type
       if: steps.check_exclude.outputs.skip != 'true'
-      env:
-        GH_TOKEN: ${{ github.token }}
       run: |
         BRANCH='${{ matrix.branch }}'
-        if [ -f ".ksu-clone_skip" ]; then
-          echo "✅ 发现 .ksu-clone_skip，跳过命令执行。"
-        elif [ -f "ksuhw_cloneksu.sh" ]; then
-          echo "✅ 发现 ksuhw_cloneksu.sh，执行命令……"
-          bash ./ksuhw_cloneksu.sh
-        else
-          echo "🔧 未发现 .ksu-clone_skip或ksuhw_cloneksu.sh，执行命令……"
-            if [[ "$BRANCH" == *"KernelSU-Next"* ]]; then
-              echo "Branch contains KernelSU-Next: running KernelSU-Next setup"
-              rm -rf KernelSU-Next
-              ${{ github.event.inputs.ksunext_command }}
-            elif [[ "$BRANCH" == *"KernelSU"* ]]; then
-              echo "Branch contains KernelSU: running KernelSU main setup"
-              rm -rf KernelSU
-              curl -LSsf --retry 3 --retry-delay 5 "https://raw.githubusercontent.com/tiann/KernelSU/main/kernel/setup.sh" | bash -s v0.9.2
-            elif [[ "$BRANCH" == *"RKSU"* ]]; then
-              echo "Branch contains RKSU: running RKSU setup"
-              rm -rf KernelSU
-              ${{ github.event.inputs.rksu_command }}
-            elif [[ "$BRANCH" == *"SukiSU-Nova"* ]]; then
-              echo "Branch contains SukiSU-Nova: running SukiSU-Nova setup"
-              rm -rf KernelSU
-              ${{ github.event.inputs.sukisu_command }}
-            elif [[ "$BRANCH" == *"BakaSU"* ]]; then
-              echo "Branch contains BakaSU: running BakaSU setup"
-              rm -rf KernelSU
-              ${{ github.event.inputs.bakasu_command }}
-            else
-              echo "No KernelSU-related branch pattern matched; skipping vendor kernel setup"
-            fi
+        if [ -f ".ksu-clone_skip" ] || [ -f "ksuhw_cloneksu.sh" ]; then
+          echo "type=local" >> $GITHUB_OUTPUT
+        elif [[ "$BRANCH" == *"KernelSU-Next"* ]]; then echo "type=KernelSU-Next" >> $GITHUB_OUTPUT
+        elif [[ "$BRANCH" == *"KernelSU"* ]];      then echo "type=KernelSU"      >> $GITHUB_OUTPUT
+        elif [[ "$BRANCH" == *"RKSU"* ]];          then echo "type=RKSU"          >> $GITHUB_OUTPUT
+        elif [[ "$BRANCH" == *"SukiSU-Nova"* ]];   then echo "type=SukiSU-Nova"   >> $GITHUB_OUTPUT
+        elif [[ "$BRANCH" == *"BakaSU"* ]];        then echo "type=BakaSU"        >> $GITHUB_OUTPUT
+        else                                            echo "type=none"          >> $GITHUB_OUTPUT
         fi
+
+    - name: Run local clone script
+      if: steps.check_exclude.outputs.skip != 'true' && steps.ksu_type.outputs.type == 'local'
+      run: |
+        [ -f ".ksu-clone_skip" ] && echo "✅ .ksu-clone_skip，跳过。" && exit 0
+        [ -f "ksuhw_cloneksu.sh" ] && bash ./ksuhw_cloneksu.sh
+
+    - name: Download KSU source
+      if: steps.check_exclude.outputs.skip != 'true' && steps.ksu_type.outputs.type != 'local' && steps.ksu_type.outputs.type != 'none'
+      uses: actions/download-artifact@v4
+      with:
+        name: ksu-src-${{ steps.ksu_type.outputs.type }}
+        path: ./
 
     - name: Build Kernel for ${{ matrix.branch }} (pm=${{ matrix.pm }})
       if: steps.check_exclude.outputs.skip != 'true'
