@@ -17,22 +17,22 @@ on:
         description: 'KernelSU-Next自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSs "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/dev/kernel/setup.sh" | bash -s legacy'
+        default: 'curl -LSsf --retry 3 --retry-delay 5 "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/dev/kernel/setup.sh" | bash -s legacy'
       rksu_command:
         description: 'RKSU自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSs "https://raw.githubusercontent.com/xixiaobei-bei/KernelSU/main/kernel/setup.sh" | bash'
+        default: 'curl -LSsf --retry 3 --retry-delay 5 "https://raw.githubusercontent.com/xixiaobei-bei/KernelSU/main/kernel/setup.sh" | bash'
       sukisu_command:
         description: 'SukiSU-Nova自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSs "https://git.nya.shirkneko.top:20003/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new'
+        default: 'curl -LSsf --retry 3 --retry-delay 5 "https://git.nya.shirkneko.top:20003/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new'
       bakasu_command:
         description: 'BakaSU自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash'
+        default: 'curl -LSsf --retry 3 --retry-delay 5 "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash'
 
 jobs:
   build:
@@ -356,7 +356,7 @@ jobs:
             elif [[ "$BRANCH" == *"KernelSU"* ]]; then
               echo "Branch contains KernelSU: running KernelSU main setup"
               rm -rf KernelSU
-              curl -LSs "https://raw.githubusercontent.com/tiann/KernelSU/main/kernel/setup.sh" | bash -s v0.9.2
+              curl -LSsf --retry 3 --retry-delay 5 "https://raw.githubusercontent.com/tiann/KernelSU/main/kernel/setup.sh" | bash -s v0.9.2
             elif [[ "$BRANCH" == *"RKSU"* ]]; then
               echo "Branch contains RKSU: running RKSU setup"
               rm -rf KernelSU
