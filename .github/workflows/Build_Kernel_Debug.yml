@@ -6,22 +6,22 @@ on:
         description: 'KernelSU-Next自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSsf --retry 3 --retry-delay 5 "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/dev/kernel/setup.sh" | bash -s legacy'
+        default: 'curl -LSsf --retry 3 --retry-delay 5 -H "Authorization: Bearer $GH_TOKEN" "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/dev/kernel/setup.sh" | bash -s legacy'
       rksu_command:
         description: 'RKSU自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSsf --retry 3 --retry-delay 5 "https://raw.githubusercontent.com/xixiaobei-bei/KernelSU/main/kernel/setup.sh" | bash'
+        default: 'curl -LSsf --retry 3 --retry-delay 5 -H "Authorization: Bearer $GH_TOKEN" "https://raw.githubusercontent.com/xixiaobei-bei/KernelSU/main/kernel/setup.sh" | bash'
       sukisu_command:
         description: 'SukiSU-Nova自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSsf --retry 3 --retry-delay 5 "https://git.nya.shirkneko.top:20003/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new'
+        default: 'curl -LSsf --retry 3 --retry-delay 5 -H "Authorization: Bearer $GH_TOKEN" "https://git.nya.shirkneko.top:20003/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new'
       bakasu_command:
         description: 'BakaSU自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSsf --retry 3 --retry-delay 5 "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash'
+        default: 'curl -LSsf --retry 3 --retry-delay 5 -H "Authorization: Bearer $GH_TOKEN" "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash'
       selected_branches:
         description: '要编译的分支名称，多个用英文逗号分隔（留空表示全部）'
         required: false
@@ -369,6 +369,8 @@ jobs:
 
       - name: Prepare KernelSU sources (branch-specific)
         if: steps.should_skip.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           BRANCH='${{ matrix.branch }}'
           if [ -f ".ksu-clone_skip" ]; then
