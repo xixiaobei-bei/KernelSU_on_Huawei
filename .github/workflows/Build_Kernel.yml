@@ -27,7 +27,7 @@ on:
         description: 'SukiSU-Nova自定义集成命令'
         required: false
         type: string
-        default: 'curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new'
+        default: 'curl -LSs "https://git.nya.shirkneko.top:20003/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin-new'
       bakasu_command:
         description: 'BakaSU自定义集成命令'
         required: false
@@ -365,8 +365,6 @@ jobs:
               echo "Branch contains SukiSU-Nova: running SukiSU-Nova setup"
               rm -rf KernelSU
               ${{ github.event.inputs.sukisu_command }}
-              cd KernelSU
-              git reset --hard 4a0c01e
             elif [[ "$BRANCH" == *"BakaSU"* ]]; then
               echo "Branch contains BakaSU: running BakaSU setup"
               rm -rf KernelSU
