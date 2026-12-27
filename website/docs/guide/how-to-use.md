@@ -12,7 +12,7 @@ Root 您的设备可能会使保修失效，如果操作不当可能会造成永
 |:---:|:---:|:---:|:---:|:---:|
 |Mate9 系列|MHA|HarmonyOS2.0、EMUI9.0|KernelSU、RKSU、KernelSU-Next、KernelSU-Next+DroidSpace(HarmonyOS2.0)、SukiSU-Nova、BakaSU|无|
 |Mate10 系列|ALP|EMUI9.1、EMUI9.0|RKSU、SukiSU-Nova(EMUI9.1)|无|
-|Mate10 Pro 系列|BLA|EMUI9.1|KernelSU|无|
+|Mate10 Pro 系列|BLA|EMUI9.1、HarmonyOS2.0(SukiSU-Nova)|KernelSU、SukiSU-Nova(HarmonyOS2.0)|无|
 |Mate20 系列|HMA|EMUI9.1|SukiSU-Nova|无|
 |Mate20 Pro 系列|LYA|EMUI9.0|RKSU|无|
 |MateRS 保时捷设计|NEO|EMUI9.0|RKSU|无|
@@ -24,6 +24,7 @@ Root 您的设备可能会使保修失效，如果操作不当可能会造成永
 |P40 系列|ELS|EMUI10.1|RKSU|无|
 |荣耀7X 系列|BND|EMUI9.1|RKSU|无|
 |荣耀V9 系列|DUK|HarmonyOS2.0|KernelSU|无|
+|荣耀V20 系列|PCT|EMUI9.1|SukiSU-Nova|无|
 |荣耀9 系列|STF|EMUI9.0|KernelSU|无|
 |荣耀9X 系列|HLK|EMUI10.1|RKSU|无|
 |荣耀10 Lite 系列|HRY|EMUI9.1|RKSU|无|
@@ -31,10 +32,11 @@ Root 您的设备可能会使保修失效，如果操作不当可能会造成永
 |荣耀平板5 系列|AGS2|EMUI9.1|RKSU|无|
 |Nova 2s 系列|HWI|HarmonyOS2.0|RKSU|无|
 |Nova 3 系列|PAR|HarmonyOS2.0|RKSU|无|
-|Nova 3i 系列|INE|EMUI9.1|RKSU|无|
+|Nova 3i 系列|INE|EMUI9.1|RKSU、BakaSU|无|
 |Nova4 系列|VCE|EMUI9.0、HarmonyOS3.0|KernelSU、SukiSU-Nova、RKSU|无|
 |Nova4e 系列|MAR|EMUI10.0|RKSU|无|
 |Nova 5i 系列|GLK|EMUI9.1|RKSU|无|
+|Nova 5i Pro 系列|SPN|EMUI9.1|SukiSU-Nova|无|
 |Nova 5 系列|SEA-AL00、SEA-TL00|EMUI9.1|RKSU|无|
 |Nova 5 Pro 系列|SEA-AL10、SEA-TL10、SEA-TL10HKA|EMUI9.1、HarmonyOS4.0(SukiSU-Nova)|BakaSU、SukiSU-Nova(HarmonyOS4.0)|无|
 |Nova 7 SE 系列|CDY|HarmonyOS2.0、HarmonyOS3.0|RKSU|无|

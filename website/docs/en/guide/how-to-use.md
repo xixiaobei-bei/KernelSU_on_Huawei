@@ -12,7 +12,7 @@ First, you should read the list of supported devices:
 |:---:|:---:|:---:|:---:|:---:|
 |Mate9 Series|MHA|HarmonyOS 2.0, EMUI 9.0|KernelSU, RKSU, KernelSU-Next, KernelSU-Next+DroidSpace(HarmonyOS2.0), SukiSU-Nova, BakaSU|None|
 |Mate10 Series|ALP|EMUI 9.1, EMUI 9.0|RKSU, SukiSU-Nova(EMUI9.1)|None|
-|Mate10 Pro Series|BLA|EMUI 9.1|KernelSU|None|
+|Mate10 Pro Series|BLA|EMUI 9.1, HarmonyOS 2.0(SukiSU-Nova)|KernelSU, SukiSU-Nova(HarmonyOS 2.0)|None|
 |Mate20 Series|HMA|EMUI 9.1|SukiSU-Nova|None|
 |Mate20 Pro Series|LYA|EMUI 9.0|RKSU|None|
 |Mate RS PORSCHE DESIGN|NEO|EMUI 9.0|RKSU|None|
@@ -24,6 +24,7 @@ First, you should read the list of supported devices:
 |P40 Series|ELS|EMUI10.1|RKSU|None|
 |Honor 7X Series|BND|EMUI 9.1|RKSU|None|
 |Honor V9 Series|DUK|HarmonyOS 2.0|KernelSU|None|
+|Honor V20 Series|PCT|EMUI 9.1|SukiSU-Nova|None|
 |Honor 9 Series|STF|EMUI 9.0|KernelSU|None|
 |Honor 9X Series|HLK|EMUI 10.1|RKSU|None|
 |Honor 10 Lite Series|HRY|EMUI 9.1|RKSU|None|
@@ -31,10 +32,11 @@ First, you should read the list of supported devices:
 |Honor Pad 5 Series|AGS2|EMUI 9.1|RKSU|None|
 |Nova 2s Series|HWI|HarmonyOS 2.0|RKSU|None|
 |Nova 3 Series|PAR|HarmonyOS 2.0|RKSU|None|
-|Nova 3i Series|INE|EMUI 9.1|RKSU|None|
+|Nova 3i Series|INE|EMUI 9.1|RKSU, BakaSU|None|
 |Nova 4 Series|VCE|EMUI 9.0, HarmonyOS 3.0|KernelSU, SukiSU-Nova, RKSU|None|
 |Nova 4e Series|MAR|EMUI 10.0|RKSU|None|
 |Nova 5i Series|GLK|EMUI 9.1|RKSU|None|
+|Nova 5i Pro Series|SPN|EMUI 9.1|SukiSU-Nova|None|
 |Nova 5 Series|SEA-AL00, SEA-TL00|EMUI 9.1|RKSU|None|
 |Nova 5 Pro Series|SEA-AL10, SEA-TL10, SEA-TL10HKA|EMUI 9.1, HarmonyOS 4.0(SukiSU-Nova)|BakaSU, SukiSU-Nova(HarmonyOS 4.0)|None|
 |Nova 7 SE Series|CDY|HarmonyOS 2.0, HarmonyOS 3.0|RKSU|None|
