@@ -117,6 +117,7 @@ jobs:
           - PCT_EMUI9.1_SukiSU-Nova
           - SPN_EMUI9.1_SukiSU-Nova
           - BLA_HarmonyOS2.0_SukiSU-Nova
+          - INE_EMUI9.1_BakaSU
         pm: [false, true]
 
     steps:
@@ -243,6 +244,7 @@ jobs:
             tool="clang"
             ak3="false" ;;
 
+          # ---------- kirin970 / os 10 / clang ----------
           CLT_HarmonyOS3.0)
             DEFCONFIG="merge_kirin970_defconfig"
             os_version="10"

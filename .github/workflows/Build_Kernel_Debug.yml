@@ -110,6 +110,7 @@ jobs:
           - PCT_EMUI9.1_SukiSU-Nova
           - SPN_EMUI9.1_SukiSU-Nova
           - BLA_HarmonyOS2.0_SukiSU-Nova
+          - INE_EMUI9.1_BakaSU
         pm: [false, true]
 
     steps:
