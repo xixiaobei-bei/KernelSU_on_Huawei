@@ -1,6 +1,7 @@
 #include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/hisi/hi64xx/hi64xx_utils.h>
+#include <linux/hisi/hi64xx/hi6405.h>
 #include <linux/proc_fs.h>
 #include <linux/vmalloc.h>
 /*lint -e750 -e679*/
