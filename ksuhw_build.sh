@@ -4,4 +4,4 @@ if [ "$PM_STATE" = "true" ]; then
 fi
 
 make O=out Nova3i_Kirin710_KSU_defconfig
-make O=out -j${nproc --all}
+make O=out -j$(nproc --all)
