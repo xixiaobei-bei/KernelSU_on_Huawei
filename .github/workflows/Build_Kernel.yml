@@ -575,7 +575,7 @@ jobs:
             --draft
 
           # 串行上传，每个文件之间停 1 秒，避开 secondary rate limit
-          find ./all-artifacts -type f | sort | while read -r f; do
+          find ./all-artifacts -type f | grep -v '/ksu-src-' | sort | while read -r f; do
             echo "Uploading $f ..."
             gh release upload "$TAG" "$f" \
               --repo "${{ github.repository }}" \
