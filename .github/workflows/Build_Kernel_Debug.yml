@@ -551,6 +551,7 @@ jobs:
               bash ./pack_kernerimage_cmd.sh
               cd ..
               cp tools/"${ARTIFACT_NAME}.img" ./
+              cat tools/pack_kernerimage_cmd.sh
             else
               echo "未找到 tools/mkbootimg，下载mkbootimg..."
               git clone https://android.googlesource.com/platform/system/tools/mkbootimg/
