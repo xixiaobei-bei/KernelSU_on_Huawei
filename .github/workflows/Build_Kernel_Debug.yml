@@ -215,7 +215,7 @@ jobs:
               ak3="false" ;;
 
             # ---------- kirin980 / os 9 / gcc ----------
-            LYA_EMUI9.0|SEA-AL10-TL10-TL10HKA_EMUI9.1|ELE_EMUI9.1|HMA_EMUI9.0|PCT_EMUI9.1|SPN_EMUI9.1)
+            LYA_EMUI9.0|SEA-AL10-TL10-TL10HKA_EMUI9.1|ELE_EMUI9.1|HMA_EMUI9.0|PCT_EMUI9.1)
               DEFCONFIG="merge_kirin980_defconfig"
               os_version="9"
               tool="gcc"
