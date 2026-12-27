@@ -23,7 +23,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
-          # 创建最小内核骨架，让 setup.sh 的前置检查通过
+          git config --global gc.auto 0
+          git config --global maintenance.auto false
+          git config --global fetch.writeCommitGraph false
+
           mkdir -p drivers arch/arm64/configs
           touch Makefile drivers/Kconfig drivers/Makefile
 
@@ -43,6 +46,7 @@ jobs:
           path: |
             KernelSU
             KernelSU-Next
+            !**/*.lock
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
